@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marrow Point Travel Desk — Plan a weekend in Marrow Point</title>
+  <meta name="description" content="Plan a weekend in Marrow Point: a place to stay, a boat trip and good food, arranged by agents that work across the town's own websites.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Marrow Point · Harbor Town</p>
+    <h1>Marrow Point Travel Desk</h1>
+    <p class="lede">Plan a weekend in Marrow Point: a room by the harbor, a boat trip at dawn and a pizza worth the walk. Our assistant asks the town's own websites what they offer — and books nothing without you.</p>
+  </header>
+
+  <main>
+    <section class="about" aria-labelledby="town-heading">
+      <h2 id="town-heading">The town</h2>
+      <p id="town-note">Marrow Point is a small harbor town on a grey-blue bay: a lighthouse, a fish market, a guesthouse with a blue door, and a pizza oven that has been lit since 1987. Ferries run twice a day, and the seal colony gathers off Gull Rock at dawn.</p>
+      <p id="getting-there-note">Getting there: the ferry from Harrow Quay takes 40 minutes and runs at 9:00 and 17:30. The last bus from the station leaves at 21:15. There is no airport in Marrow Point; the nearest is 90 minutes away by bus.</p>
+      <p id="desk-note">This desk is a demonstration: it plans trips and keeps your itinerary, but it takes no payment and makes no booking. A stay, a tour or an order is made on the partner's own site, where you type your own details and confirm it yourself.</p>
+    </section>
+
+    <section class="partners" aria-labelledby="partners-heading">
+      <h2 id="partners-heading">The town's own sites</h2>
+      <p id="partners-note">Three places answer for themselves. The assistant can ask each of them what is free and what it costs, after you agree: <a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/guesthouse/">Tidewhistle Guesthouse</a> for a room by the harbor, <a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/harbor-tours/">Marrow Point Harbor Tours</a> for boat trips and walks, and <a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/pizza/">Little Oven Pizza</a> for pickup or delivery.</p>
+      <ul class="partner-cards">
+        <li>
+          <h3>Tidewhistle Guesthouse</h3>
+          <p>Rooms by the harbor, with breakfast and a step-free room.</p>
+          <p><a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/guesthouse/">Visit the guesthouse</a></p>
+        </li>
+        <li>
+          <h3>Marrow Point Harbor Tours</h3>
+          <p>Boat trips, seal watching and guided harbor walks.</p>
+          <p><a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/harbor-tours/">Visit the harbor tours</a></p>
+        </li>
+        <li>
+          <h3>Little Oven Pizza</h3>
+          <p>Wood-fired pizzas for pickup or delivery, with vegan options.</p>
+          <p><a href="https://mikeykun477.github.io/marrow-point-travel-desk/peers/pizza/">Visit Little Oven Pizza</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="planner" aria-labelledby="planner-heading">
+      <h2 id="planner-heading">Plan your trip</h2>
+
+      <form id="trip-form">
+        <fieldset>
+          <legend>Trip details</legend>
+          <label>Start date
+            <input id="trip-start" name="start" type="date" required>
+          </label>
+          <label>Nights (1–7)
+            <input id="trip-nights" name="nights" type="number" min="1" max="7" value="2" required>
+          </label>
+          <label>Travelers (1–8)
+            <input id="trip-travelers" name="travelers" type="number" min="1" max="8" value="2" required>
+          </label>
+          <label>Budget in dollars (optional)
+            <input id="trip-budget" name="budget" type="number" min="0" step="0.01" placeholder="No budget">
+          </label>
+          <button type="submit">Set trip details</button>
+          <p id="trip-message" class="message" role="status"></p>
+          <p id="trip-summary" class="summary">No trip set yet. Pick dates, travelers and a budget, or ask the assistant to plan one.</p>
+        </fieldset>
+      </form>
+
+      <form id="add-form">
+        <fieldset>
+          <legend>Add to the itinerary</legend>
+          <label>Kind
+            <select id="item-kind" name="kind">
+              <option value="stay">Stay</option>
+              <option value="tour">Tour</option>
+              <option value="meal">Meal</option>
+            </select>
+          </label>
+          <label>Label (room, tour or dish name)
+            <input id="item-label" name="label" type="text" maxlength="120" required placeholder="Lantern Room, 2 nights">
+          </label>
+          <label>Price in dollars
+            <input id="item-price" name="price" type="number" min="0" step="0.01" required placeholder="0.00">
+          </label>
+          <label>Date
+            <input id="item-date" name="date" type="date" required>
+          </label>
+          <label>Note (optional)
+            <input id="item-note" name="note" type="text" maxlength="300" placeholder="Breakfast included">
+          </label>
+          <button type="submit">Add to itinerary</button>
+          <p id="add-message" class="message" role="status"></p>
+        </fieldset>
+      </form>
+
+      <h3>Your itinerary</h3>
+      <ul id="itinerary-list"></ul>
+      <p id="itinerary-total" class="total">Total: $0.00 (plan version 0)</p>
+
+      <form id="confirm-form">
+        <fieldset>
+          <legend>Confirm the plan</legend>
+          <label>Trip name
+            <input id="trip-name" name="name" type="text" maxlength="80" required placeholder="Weekend in Marrow Point">
+          </label>
+          <button type="submit">Confirm itinerary</button>
+          <p id="confirm-message" class="message" role="status"></p>
+          <p id="latest-trip" class="summary">No trip confirmed yet in this tab.</p>
+        </fieldset>
+      </form>
+      <p class="fine-print">Confirming gives your plan a reference code. It books nothing and takes no payment: book each stay, tour and meal on its own site.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Travel Desk</h2>
+      <p>The assistant plans your weekend by asking the town's own sites what is free and what it costs. It can set your trip, add stays, tours and meals to your itinerary, and confirm your plan.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Marrow Point Travel Desk is a demonstration for the Open Agentic Web Challenge. Marrow Point is a made-up town; its guesthouse, harbor tours and pizza restaurant are demonstration sites. No payment is taken and nothing is booked here.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "travel_desk",
+        "travel_desk_agent"
+      ],
+      "front_man": "travel_desk_agent",
+      "network": "travel_desk",
+      "url": "travel_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
